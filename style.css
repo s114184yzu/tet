@@ -1,5 +1,5 @@
 /* ==========================================================================
-   全局色彩变量与基础设置
+   全域色彩變數與基礎設定
    ========================================================================== */
 :root {
     --crimson-deep: #5c060c;
@@ -14,7 +14,7 @@
     --ink-dark: #2c1612;
     --ink-muted: #6e473b;
     --font-calligraphy: 'Ma Shan Zheng', cursive, serif;
-    --font-serif: 'Noto Serif SC', 'Songti SC', serif;
+    --font-serif: 'Noto Serif TC', 'PMingLiU', serif;
     --shadow-luxury: 0 18px 40px rgba(38, 2, 5, 0.45);
     --transition-smooth: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
@@ -28,7 +28,7 @@
 body {
     font-family: var(--font-serif);
     background-color: var(--crimson-deep);
-    /* 宣纸暗纹与朱红径向渐变背景 */
+    /* 宣紙暗紋與朱紅徑向漸層背景 */
     background-image: 
         radial-gradient(circle at 50% 18%, rgba(186, 26, 34, 0.72) 0%, rgba(92, 6, 12, 0.96) 72%),
         repeating-linear-gradient(45deg, rgba(255, 215, 0, 0.025) 0px, rgba(255, 215, 0, 0.025) 2px, transparent 2px, transparent 12px);
@@ -40,7 +40,7 @@ body {
     position: relative;
 }
 
-/* 背景动态烟花与花瓣画布 */
+/* 背景動態煙花與花瓣畫布 */
 #festival-canvas {
     position: fixed;
     top: 0;
@@ -56,7 +56,7 @@ body {
 }
 
 /* ==========================================================================
-   两侧传统宫灯装饰与摇曳动画
+   兩側傳統宮燈裝飾與搖曳動畫
    ========================================================================== */
 .lantern-container {
     position: fixed;
@@ -144,7 +144,7 @@ body {
 }
 
 /* ==========================================================================
-   顶部导航栏 (Navbar)
+   頂部導覽列 (Navbar)
    ========================================================================== */
 .navbar {
     position: sticky;
@@ -238,7 +238,7 @@ body {
 }
 
 /* ==========================================================================
-   主容器与页面切换过渡
+   主容器與頁面切換過渡
    ========================================================================== */
 .main-container {
     position: relative;
@@ -290,7 +290,7 @@ body {
     letter-spacing: 1px;
 }
 
-/* 通用金箔按钮 */
+/* 通用金箔按鈕 */
 .gold-action-btn {
     background: linear-gradient(135deg, #ffe082 0%, #e0a838 50%, #c6891e 100%);
     color: #3d060a;
@@ -335,7 +335,7 @@ body {
 }
 
 /* ==========================================================================
-   1. 首页 (Home) 样式
+   1. 首頁 (Home) 樣式
    ========================================================================== */
 .hero-wrapper {
     text-align: center;
@@ -371,6 +371,7 @@ body {
     letter-spacing: 6px;
     margin-bottom: 16px;
 }
+
 .hero-subtitle {
     font-size: 1.12rem;
     line-height: 1.9;
@@ -380,7 +381,7 @@ body {
     opacity: 0.92;
 }
 
-/* 交互式春联与福字展示 */
+/* 互動式春聯與福字展示 */
 .couplet-showcase {
     display: flex;
     align-items: center;
@@ -449,7 +450,7 @@ body {
     text-shadow: 0 3px 6px rgba(0, 0, 0, 0.5);
 }
 
-/* 首页三大功能卡片网格 */
+/* 首頁三大功能卡片網格 */
 .feature-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -518,7 +519,7 @@ body {
 }
 
 /* ==========================================================================
-   2. 新年求签 (Fortune Telling) 样式
+   2. 新年求籤 (Fortune Telling) 樣式
    ========================================================================== */
 .fortune-stage {
     display: grid;
@@ -540,7 +541,7 @@ body {
     padding: 20px;
 }
 
-/* 竹制签筒绘制 */
+/* 竹製籤筒繪製 */
 .bamboo-cylinder {
     width: 150px;
     height: 230px;
@@ -652,7 +653,7 @@ body {
     color: var(--gold-main);
 }
 
-/* 签文结果卡片（仿宣纸古籍签文） */
+/* 籤文結果卡片（仿宣紙古籍籤文） */
 .fortune-result-panel {
     min-height: 410px;
     display: flex;
@@ -808,7 +809,7 @@ body {
 }
 
 /* ==========================================================================
-   3. 抽取红包 (Red Packets) 样式
+   3. 抽取紅包 (Red Packets) 樣式
    ========================================================================== */
 .redpacket-controls {
     display: flex;
@@ -862,7 +863,7 @@ body {
     box-shadow: 0 20px 40px rgba(255, 215, 0, 0.28);
 }
 
-/* 红包顶部翻盖弧线 */
+/* 紅包頂部翻蓋弧線 */
 .rp-flap {
     position: absolute;
     top: -45px;
@@ -881,7 +882,7 @@ body {
     transform: translateY(-16px);
 }
 
-/* 红包中央圆形金印 */
+/* 紅包中央圓形金印 */
 .rp-gold-seal {
     position: relative;
     z-index: 2;
@@ -933,11 +934,11 @@ body {
 }
 
 .red-packet-item.opened .rp-sub::after {
-    content: " (已开启)";
+    content: " (已開啟)";
     color: var(--gold-bright);
 }
 
-/* 红包弹窗样式 */
+/* 紅包彈窗樣式 */
 .modal-backdrop {
     position: fixed;
     inset: 0;
@@ -1054,7 +1055,7 @@ body {
 }
 
 /* ==========================================================================
-   4. 制作春节贺卡 (Greeting Card Maker) 样式
+   4. 製作春節賀卡 (Greeting Card Maker) 樣式
    ========================================================================== */
 .card-studio {
     display: grid;
@@ -1108,7 +1109,7 @@ body {
     border-color: var(--gold-bright);
 }
 
-/* 主题色板选择器 */
+/* 主題色板選擇器 */
 .theme-selector {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -1149,7 +1150,7 @@ body {
 .swatch-imperial { background: #e3a82b; }
 .swatch-xuanpaper { background: #f5e8cc; }
 
-/* 快捷祝福词标签 */
+/* 快捷祝福詞標籤 */
 .preset-chips {
     display: flex;
     flex-wrap: wrap;
@@ -1183,7 +1184,7 @@ body {
     flex: 1;
 }
 
-/* 右侧贺卡实时预览样式 */
+/* 右側賀卡即時預覽樣式 */
 .card-preview-wrapper {
     display: flex;
     flex-direction: column;
@@ -1231,19 +1232,19 @@ body {
     pointer-events: none;
 }
 
-/* 主题 1：朱砂红金 */
+/* 主題 1：朱砂紅金 */
 .greeting-card.theme-crimson {
     background: linear-gradient(155deg, #b8141c 0%, #75070d 100%);
     color: #ffd700;
 }
 
-/* 主题 2：锦绣明黄 */
+/* 主題 2：錦繡明黃 */
 .greeting-card.theme-imperial {
     background: linear-gradient(155deg, #f3c65f 0%, #d4942a 100%);
     color: #5c060c;
 }
 
-/* 主题 3：雅韵宣纸 */
+/* 主題 3：雅韻宣紙 */
 .greeting-card.theme-xuanpaper {
     background: linear-gradient(155deg, #fcf5e5 0%, #ebd9b5 100%);
     color: #8f0d16;
@@ -1335,7 +1336,7 @@ body {
 }
 
 /* ==========================================================================
-   页脚 (Footer)
+   頁尾 (Footer)
    ========================================================================== */
 .footer {
     position: relative;
@@ -1349,7 +1350,7 @@ body {
 }
 
 /* ==========================================================================
-   响应式设计 (适配平板与手机端)
+   響應式設計 (適配平板與手機端)
    ========================================================================== */
 @media (max-width: 960px) {
     .lantern-container {
@@ -1423,7 +1424,7 @@ body {
     }
 }
 
-/* 打印专用样式：打印时仅输出精致贺卡 */
+/* 列印專用樣式：列印時僅輸出精緻賀卡 */
 @media print {
     body * {
         visibility: hidden;
