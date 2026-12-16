@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>岁启新章 · 恭贺新春 | 春节文化互动体验平台</title>
+    <!-- 引入中文字体：马善政楷书（书法标题）与思源宋体（典雅正文） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <!-- 引入 html2canvas 用于将制作好的春节贺卡导出为高清图片 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+</button>
+    <!-- 背景动态画布：用于绘制节日烟花与飘落花瓣 -->
+    <canvas id="festival-canvas"></canvas>
+
+    <!-- 顶部两侧传统宫灯装饰 -->
+    <div class="lantern-container lantern-left" aria-hidden="true">
+        <div class="lantern-line"></div>
+        <div class="lantern-body">
+            <div class="lantern-cap-top"></div>
+            <div class="lantern-ribs">
+                <span class="lantern-text">福</span>
+            </div>
+            <div class="lantern-cap-bottom"></div>
+        </div>
+        <div class="lantern-tassel"></div>
+    </div>
+
+    <div class="lantern-container lantern-right" aria-hidden="true">
+        <div class="lantern-line"></div>
+        <div class="lantern-body">
+            <div class="lantern-cap-top"></div>
+            <div class="lantern-ribs">
+                <span class="lantern-text">春</span>
+            </div>
+            <div class="lantern-cap-bottom"></div>
+        </div>
+        <div class="lantern-tassel"></div>
+    </div>
+
+    <!-- 顶部导航栏 -->
+    <header class="navbar">
+        <div class="nav-brand" onclick="switchTab('home')">
+            <span class="brand-seal">新春</span>
+            <span class="brand-title">岁启新章</span>
+        </div>
+        <nav class="nav-links" id="nav-links">
+            <button class="nav-btn active" data-target="home" onclick="switchTab('home')">
+                <span class="nav-icon">🏮</span> 首页
+            </button>
+            <button class="nav-btn" data-target="fortune" onclick="switchTab('fortune')">
+                <span class="nav-icon">🎋</span> 新年求签
+            </button>
+            <button class="nav-btn" data-target="redpacket" onclick="switchTab('redpacket')">
+                <span class="nav-icon">🧧</span> 抽取红包
+            </button>
+            <button class="nav-btn" data-target="card" onclick="switchTab('card')">
+                <span class="nav-icon">📜</span> 制作贺卡
+            </button>
+        </nav>
+        <button class="firework-trigger-btn" onclick="launchCelebrationFireworks()" title="燃放新春烟花">
+            ✨ 燃放烟花
+        </button>
+    </header>
+
+    <!-- 主内容区域 -->
+    <main class="main-container">
+        
+        <!-- ==================== 1. 首页 (Home) ==================== -->
+        <section id="section-home" class="page-section active">
+            <div class="hero-wrapper">
+                <div class="hero-badge">乙巳迎春 · 万象更新</div>
+                <h1 class="hero-title">金蛇献瑞 · 恭贺新禧</h1>
+                <p class="hero-subtitle">
+                    爆竹声中一岁除，春风送暖入屠苏。<br>
+                    愿新的一年，山河锦绣，国泰民安；所求皆如愿，所行皆坦途。
+                </p>
+
+                <!-- 交互式春联展示 -->
+                <div class="couplet-showcase">
+                    <div class="couplet-scroll vertical">和顺一门有百福</div>
+                    <div class="couplet-center">
+                        <div class="couplet-horizontal">万事如意</div>
+                        <div class="fu-diamond">
+                            <span>福</span>
+                        </div>
+                    </div>
+                    <div class="couplet-scroll vertical">平安二字值千金</div>
+                </div>
+
+                <!-- 三大核心功能入口卡片 -->
+                <div class="feature-grid">
+                    <div class="feature-card" onclick="switchTab('fortune')">
+                        <div class="card-corner top-left"></div>
+                        <div class="card-corner top-right"></div>
+                        <div class="card-corner bottom-left"></div>
+                        <div class="card-corner bottom-right"></div>
+                        <div class="feature-icon">🎋</div>
+                        <h3>新年求签</h3>
+                        <p>诚心摇动祥瑞签筒，抽取您的开年上上吉签，解锁新春运势诗偈与吉祥解析。</p>
+                        <span class="feature-link">立即求签 →</span>
+                    </div>
+
+                    <div class="feature-card" onclick="switchTab('redpacket')">
+                        <div class="card-corner top-left"></div>
+                        <div class="card-corner top-right"></div>
+                        <div class="card-corner bottom-left"></div>
+                        <div class="card-corner bottom-right"></div>
+                        <div class="feature-icon">🧧</div>
+                        <h3>抽取红包</h3>
+                        <p>挑选心仪的烫金锦囊红包，开启岁首好彩头，赢取新春福气金与专属祝福。</p>
+                        <span class="feature-link">开启好运 →</span>
+                    </div>
+
+                    <div class="feature-card" onclick="switchTab('card')">
+                        <div class="card-corner top-left"></div>
+                        <div class="card-corner top-right"></div>
+                        <div class="card-corner bottom-left"></div>
+                        <div class="card-corner bottom-right"></div>
+                        <div class="feature-icon">📜</div>
+                        <h3>制作贺卡</h3>
+                        <p>挑选国风雅致信笺，题写专属新春寄语，一键生成高清拜年贺卡传递真情。</p>
+                        <span class="feature-link">定制贺卡 →</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. 新年求签 (Fortune Telling) ==================== -->
+        <section id="section-fortune" class="page-section">
+            <div class="section-header">
+                <h2 class="section-title">灵签祈福 · 岁首问吉</h2>
+                <p class="section-desc">静心默念新年心愿，点击下方签筒摇出您的专属新春灵签</p>
+            </div>
+
+            <div class="fortune-stage">
+                <!-- 左侧/上方：签筒互动区 -->
+                <div class="shaker-area">
+                    <div class="bamboo-cylinder" id="bamboo-cylinder" onclick="drawFortune()">
+                        <div class="sticks-bundle">
+                            <div class="stick s1"></div>
+                            <div class="stick s2"></div>
+                            <div class="stick s3"></div>
+                            <div class="stick s4"></div>
+                            <div class="stick s5"></div>
+                        </div>
+                        <div class="cylinder-body">
+                            <div class="cylinder-rim top"></div>
+                            <div class="cylinder-label">
+                                <span>新春</span>
+                                <span>祈福</span>
+                            </div>
+                            <div class="cylinder-rim bottom"></div>
+                        </div>
+                    </div>
+                    <button class="gold-action-btn" id="draw-fortune-btn" onclick="drawFortune()">
+                        摇动签筒求签
+                    </button>
+                    <p class="hint-text" id="fortune-status-text">点击签筒或按钮开始求签</p>
+                </div>
+
+                <!-- 右侧/下方：签文结果展示区 -->
+                <div class="fortune-result-panel" id="fortune-result-panel">
+                    <div class="fortune-placeholder" id="fortune-placeholder">
+                        <div class="placeholder-emblem">吉</div>
+                        <p>诚心所至，金石为开。<br>摇动左侧签筒，静候佳音。</p>
+                    </div>
+
+                    <div class="fortune-slip hidden" id="fortune-slip">
+                        <div class="slip-border">
+                            <div class="slip-header">
+                                <span class="slip-number" id="slip-number">第一签</span>
+                                <span class="slip-rank" id="slip-rank">上上大吉</span>
+                            </div>
+                            <div class="slip-title" id="slip-title">紫气东来 · 鸿运当头</div>
+                            <div class="slip-poem" id="slip-poem">
+                                瑞雪初晴日暖融，<br>
+                                梅开五福喜相逢。<br>
+                                春风得意马蹄疾，<br>
+                                万里鹏程一帆风。
+                            </div>
+                            <div class="slip-divider"><span>✦ 灵签解曰 ✦</span></div>
+                            <div class="slip-meaning">
+                                <p><strong>【总运解析】</strong><span id="slip-general"></span></p>
+                                <p><strong>【学业事业】</strong><span id="slip-career"></span></p>
+                                <p><strong>【吉祥锦囊】</strong><span id="slip-advice"></span></p>
+                            </div>
+                            <div class="slip-footer">
+                                <span class="slip-stamp">新春吉祥印</span>
+                                <button class="outline-gold-btn" onclick="drawFortune()">再求一签</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. 抽取红包 (Lucky Red Packets) ==================== -->
+        <section id="section-redpacket" class="page-section">
+            <div class="section-header">
+                <h2 class="section-title">瑞气盈门 · 拆福纳财</h2>
+                <p class="section-desc">六款烫金锦囊红包已备好，任选其一开启您的新春好彩头</p>
+            </div>
+
+            <div class="redpacket-controls">
+                <div class="luck-counter">已开启好运红包：<span id="opened-count">0</span> 个</div>
+                <button class="outline-gold-btn" onclick="resetRedPackets()">重新洗牌换新包</button>
+            </div>
+
+            <div class="redpacket-grid" id="redpacket-grid">
+                <!-- 由 JavaScript 动态渲染 6 个精美的红包 -->
+            </div>
+        </section>
+
+        <!-- ==================== 4. 制作贺卡 (Greeting Card Maker) ==================== -->
+        <section id="section-card" class="page-section">
+            <div class="section-header">
+                <h2 class="section-title">翰墨传情 · 定制拜年帖</h2>
+                <p class="section-desc">选择国风样式，题写美好祝愿，生成专属新春贺卡保存分享</p>
+            </div>
+
+            <div class="card-studio">
+                <!-- 左侧表单控制区 -->
+                <div class="card-editor-panel">
+                    <div class="form-group">
+                        <label>1. 选择贺卡底纹样式</label>
+                        <div class="theme-selector">
+                            <button type="button" class="theme-option active" data-theme="crimson" onclick="selectCardTheme('crimson', this)">
+                                <span class="swatch swatch-crimson"></span> 朱砂红金
+                            </button>
+                            <button type="button" class="theme-option" data-theme="imperial" onclick="selectCardTheme('imperial', this)">
+                                <span class="swatch swatch-imperial"></span> 锦绣明黄
+                            </button>
+                            <button type="button" class="theme-option" data-theme="xuanpaper" onclick="selectCardTheme('xuanpaper', this)">
+                                <span class="swatch swatch-xuanpaper"></span> 雅韵宣纸
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="card-recipient">2. 收信人称呼</label>
+                            <input type="text" id="card-recipient" placeholder="例如：敬爱的老师 / 挚友明轩" value="敬爱的老师" oninput="updateCardPreview()">
+                        </div>
+                        <div class="form-group">
+                            <label for="card-sender">3. 落款签名</label>
+                            <input type="text" id="card-sender" placeholder="例如：学生李华 敬贺" value="学生 敬贺" oninput="updateCardPreview()">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>4. 快捷挑选经典祝福语</label>
+                        <div class="preset-chips">
+                            <button type="button" class="chip-btn" onclick="applyPresetMessage('岁序常易，华章日新。值此新春佳节之际，衷心祝愿您身体安康，阖家幸福，万事胜意，新年新气象！')">恭贺师长</button>
+                            <button type="button" class="chip-btn" onclick="applyPresetMessage('烟火起，照人间，喜悦无边，举杯敬此年。愿你我新岁常欢愉，万事皆胜意，前程似锦，一路生花！')">致敬挚友</button>
+                            <button type="button" class="chip-btn" onclick="applyPresetMessage('瑞雪兆丰年，春风送吉祥。祝愿新的一年事业蒸蒸日上，财源广进，身体健康，岁岁常安康！')">通用吉祥</button>
+                            <button type="button" class="chip-btn" onclick="applyPresetMessage('金蛇狂舞辞旧岁，紫气东来迎新春。愿您在新的一年里学业有成，步步高升，所念皆所愿！')">学业高升</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="card-message">5. 自定义新春寄语</label>
+                        <textarea id="card-message" rows="4" maxlength="140" placeholder="请输入您的新年祝福语..." oninput="updateCardPreview()">岁序常易，华章日新。值此新春佳节之际，衷心祝愿您身体安康，阖家幸福，万事胜意，新年新气象！</textarea>
+                    </div>
+
+                    <div class="editor-actions">
+                        <button type="button" class="gold-action-btn full-width" id="download-card-btn" onclick="downloadGreetingCard()">
+                            📥 保存高清贺卡图片
+                        </button>
+                        <button type="button" class="outline-gold-btn full-width" onclick="window.print()">
+                            🖨️ 打印贺卡
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 右侧实时贺卡预览区 -->
+                <div class="card-preview-wrapper">
+                    <div class="greeting-card theme-crimson" id="greeting-card-canvas">
+                        <div class="gc-outer-frame">
+                            <div class="gc-inner-frame">
+                                <!-- 装饰暗纹与角落花纹 -->
+                                <div class="gc-plum-decor">🌸</div>
+                                <div class="gc-header">
+                                    <span class="gc-year-tag">乙巳年 · 正月初一</span>
+                                    <h3 class="gc-main-heading">恭贺新禧</h3>
+                                </div>
+
+                                <div class="gc-body">
+                                    <div class="gc-recipient" id="preview-recipient">敬爱的老师：</div>
+                                    <p class="gc-message" id="preview-message">
+                                        岁序常易，华章日新。值此新春佳节之际，衷心祝愿您身体安康，阖家幸福，万事胜意，新年新气象！
+                                    </p>
+                                </div>
+
+                                <div class="gc-footer">
+                                    <div class="gc-seal-box">
+                                        <span class="gc-seal">大吉<br>大利</span>
+                                    </div>
+                                    <div class="gc-sign-area">
+                                        <div class="gc-sender" id="preview-sender">学生 敬贺</div>
+                                        <div class="gc-date">新春吉日</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="preview-caption">实时预览效果 · 支持一键导出为 PNG 高清图片</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 红包开启弹窗 (Modal) -->
+    <div class="modal-backdrop hidden" id="redpacket-modal" onclick="closeRedPacketModal(event)">
+        <div class="modal-card" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeRedPacketModal()">✕</button>
+            <div class="modal-top-arc">
+                <div class="modal-coin">福</div>
+            </div>
+            <div class="modal-content">
+                <div class="modal-tag" id="rp-modal-tag">开年大吉</div>
+                <div class="modal-amount" id="rp-modal-amount">¥ 888.88</div>
+                <div class="modal-blessing-title" id="rp-modal-title">财源广进 · 八方来财</div>
+                <p class="modal-blessing-desc" id="rp-modal-desc">
+                    恭喜您拆开新春瑞气红包！愿您在新的一年里正财偏财齐汇聚，事业顺遂步步高！
+                </p>
+                <button class="gold-action-btn" onclick="closeRedPacketModal()">收下这份福气</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <p>岁启新章 · 春节传统文化数字体验馆 &copy; 乙巳新春特别献礼</p>
+    </footer>
+
+    <!-- 交互逻辑脚本 -->
+    <script>
+        /* ==========================================================================
+           1. 页面导航切换逻辑
+           ========================================================================== */
+        function switchTab(targetId) {
+            // 更新导航按钮激活状态
+            const navButtons = document.querySelectorAll('.nav-btn');
+            navButtons.forEach(btn => {
+                if (btn.getAttribute('data-target') === targetId) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+
+            // 切换对应内容区块
+            const sections = document.querySelectorAll('.page-section');
+            sections.forEach(sec => {
+                sec.classList.remove('active');
+            });
+
+            const activeSection = document.getElementById('section-' + targetId);
+            if (activeSection) {
+                activeSection.classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        /* ==========================================================================
+           2. 新年求签模块数据与交互
+           ========================================================================== */
+        const fortuneDatabase = [
+            {
+                number: "第一签",
+                rank: "上上大吉",
+                title: "紫气东来 · 鸿运当头",
+                poem: "瑞雪初晴日暖融，<br>梅开五福喜相逢。<br>春风得意马蹄疾，<br>万里鹏程一帆风。",
+                general: "此乃开年第一吉签，象征万象更新、百事顺遂。过往积攒的努力将在新春迎来丰厚回报。",
+                career: "学业与事业均呈腾飞之势，贵人相助，考试晋升皆能得偿所愿。",
+                advice: "宜大胆规划新年目标，积极进取，向东方而行更有意外之喜。"
+            },
+            {
+                number: "第二签",
+                rank: "上上大吉",
+                title: "金玉满堂 · 福禄双全",
+                poem: "爆竹声声报喜音，<br>满园春色胜黄金。<br>和气致祥家道兴，<br>吉星高照福临门。",
+                general: "家宅安宁，喜气盈门。新的一年不仅财运亨通，更难得阖家团圆、身心康泰。",
+                career: "正财稳健，合作顺利，团队协作中能发挥核心作用，收获众人赞誉。",
+                advice: "多陪伴家人，与人为善，和气自能生财聚福。"
+            },
+            {
+                number: "第三签",
+                rank: "上吉",
+                title: "杏林春暖 · 才思泉涌",
+                poem: "一夜东风吹绿柳，<br>千枝红杏闹春光。<br>书山有路勤为径，<br>笔底生花锦绣章。",
+                general: "文昌星动，灵感迸发。对于求学、科研、创作之人而言，乃大展宏图之佳兆。",
+                career: "考试测评得心应手，创意方案极易获得认可，适合深耕专业技能。",
+                advice: "保持专注与好奇心，多读书行路，必有突破。"
+            },
+            {
+                number: "第六签",
+                rank: "上吉",
+                title: "花好月圆 · 顺心如意",
+                poem: "兰桂齐芳满院香，<br>清风明月共徜徉。<br>人间好景常相伴，<br>岁岁年年永安康。",
+                general: "人际和谐，心境澄明。生活之中常有小确幸相伴，烦恼随旧岁消散。",
+                career: "稳步前行，虽无惊涛骇浪，却步步扎实，水到渠成。",
+                advice: "珍惜当下缘分，保持乐观心态，微笑便是开运良方。"
+            },
+            {
+                number: "第八签",
+                rank: "上上大吉",
+                title: "鱼跃龙门 · 步步高升",
+                poem: "春雷一声震九霄，<br>碧水清波涌春潮。<br>一朝跃过龙门去，<br>化作金龙万里遨。",
+                general: "厚积薄发，迎来重要转折与飞跃。关键时刻自有天助，勇往直前无所畏惧。",
+                career: "突破瓶颈的最佳时机，重要考核、项目答辩均能脱颖而出。",
+                advice: "自信果断，切莫犹豫错失良机。"
+            },
+            {
+                number: "第九签",
+                rank: "中吉",
+                title: "松柏长青 · 稳如泰山",
+                poem: "寒冬已过春风至，<br>苍松翠柏更精神。<br>莫道浮云遮望眼，<br>守得云开见月明。",
+                general: "根基稳固，先苦后甜。年初或许略显忙碌，但循序渐进便能收获硕果。",
+                career: "脚踏实地最为稳妥，切忌急功近利，细致严谨可避开一切疏漏。",
+                advice: "沉心静气，做好眼前每一件小事，好运自会如期而至。"
+            }
+        ];
+
+        let isDrawingFortune = false;
+
+        function drawFortune() {
+            if (isDrawingFortune) return;
+            isDrawingFortune = true;
+
+            const cylinder = document.getElementById('bamboo-cylinder');
+            const btn = document.getElementById('draw-fortune-btn');
+            const statusText = document.getElementById('fortune-status-text');
+            const placeholder = document.getElementById('fortune-placeholder');
+            const slip = document.getElementById('fortune-slip');
+
+            // 触发摇晃动画
+            cylinder.classList.add('shaking');
+            btn.disabled = true;
+            btn.textContent = '诚心求签中...';
+            statusText.textContent = '正在摇动灵签，请静候佳音...';
+
+            // 隐藏旧签文
+            slip.classList.remove('reveal');
+
+            setTimeout(() => {
+                cylinder.classList.remove('shaking');
+                
+                // 随机抽取一签
+                const randomIndex = Math.floor(Math.random() * fortuneDatabase.length);
+                const selected = fortuneDatabase[randomIndex];
+
+                // 填充内容
+                document.getElementById('slip-number').textContent = selected.number;
+                document.getElementById('slip-rank').textContent = selected.rank;
+                document.getElementById('slip-title').textContent = selected.title;
+                document.getElementById('slip-poem').innerHTML = selected.poem;
+                document.getElementById('slip-general').textContent = selected.general;
+                document.getElementById('slip-career').textContent = selected.career;
+                document.getElementById('slip-advice').textContent = selected.advice;
+
+                // 显示签文卡片
+                placeholder.classList.add('hidden');
+                slip.classList.remove('hidden');
+                // 强制重绘以触发过渡动画
+                void slip.offsetWidth;
+                slip.classList.add('reveal');
+
+                btn.disabled = false;
+                btn.textContent = '再次摇动求签';
+                statusText.textContent = `恭喜求得【${selected.rank}】！`;
+                isDrawingFortune = false;
+
+                // 燃放小型庆祝烟花
+                launchCelebrationFireworks();
+            }, 1300);
+        }
+
+        /* ==========================================================================
+           3. 抽取幸运红包模块逻辑
+           ========================================================================== */
+        const redPacketRewards = [
+            {
+                coverWord: "福",
+                coverLabel: "五福临门",
+                tag: "特等祥瑞红包",
+                amount: "¥ 888.88",
+                title: "八方来财 · 紫气东来",
+                desc: "吉星高照！新的一年正财偏财齐汇聚，所愿皆成真，福寿绵长！"
+            },
+            {
+                coverWord: "禄",
+                coverLabel: "步步高升",
+                tag: "鸿运当头红包",
+                amount: "¥ 666.66",
+                title: "六六大顺 · 万事亨通",
+                desc: "新春好彩头！学业事业一路绿灯，事事顺心如意，前程似锦！"
+            },
+            {
+                coverWord: "寿",
+                coverLabel: "岁岁平安",
+                tag: "安康吉祥红包",
+                amount: "¥ 999.00",
+                title: "长长久久 · 阖家安康",
+                desc: "平安是福！愿您与家人新岁身体健朗，笑口常开，岁岁年年常相伴！"
+            },
+            {
+                coverWord: "喜",
+                coverLabel: "喜上眉梢",
+                tag: "欢喜盈门红包",
+                amount: "¥ 520.00",
+                title: "双喜临门 · 温暖常伴",
+                desc: "春风得意！生活中充满惊喜与温暖，良师益友常伴左右！"
+            },
+            {
+                coverWord: "财",
+                coverLabel: "招财进宝",
+                tag: "金玉满堂红包",
+                amount: "¥ 1688.00",
+                title: "一路发发 · 硕果累累",
+                desc: "锦鲤附体！新的一年付出皆有丰厚回报，荷包鼓鼓，喜气洋洋！"
+            },
+            {
+                coverWord: "吉",
+                coverLabel: "大吉大利",
+                tag: "如意顺遂红包",
+                amount: "¥ 2025.00",
+                title: "乙巳大吉 · 万象更新",
+                desc: "新春特等奖！开启整年高光时刻，所行皆坦途，所遇皆美好！"
+            }
+        ];
+
+        let openedPacketsCount = 0;
+
+        function renderRedPackets() {
+            const grid = document.getElementById('redpacket-grid');
+            grid.innerHTML = '';
+
+            // 随机打乱红包顺序
+            const shuffled = [...redPacketRewards].sort(() => Math.random() - 0.5);
+
+            shuffled.forEach((item, index) => {
+                const packetEl = document.createElement('div');
+                packetEl.className = 'red-packet-item';
+                packetEl.innerHTML = `
+                    <div class="rp-flap"></div>
+                    <div class="rp-gold-seal">
+                        <span>${item.coverWord}</span>
+                    </div>
+                    <div class="rp-body-pattern">
+                        <div class="rp-label">${item.coverLabel}</div>
+                        <div class="rp-sub">点击拆开红包</div>
+                    </div>
+                `;
+                packetEl.onclick = function() {
+                    openRedPacket(packetEl, item);
+                };
+                grid.appendChild(packetEl);
+            });
+        }
+
+        function openRedPacket(element, reward) {
+            if (!element.classList.contains('opened')) {
+                element.classList.add('opened');
+                openedPacketsCount++;
+                document.getElementById('opened-count').textContent = openedPacketsCount;
+            }
+
+            // 填充弹窗信息
+            document.getElementById('rp-modal-tag').textContent = reward.tag;
+            document.getElementById('rp-modal-amount').textContent = reward.amount;
+            document.getElementById('rp-modal-title').textContent = reward.title;
+            document.getElementById('rp-modal-desc').textContent = reward.desc;
+
+            // 显示弹窗并触发彩纸特效
+            const modal = document.getElementById('redpacket-modal');
+            modal.classList.remove('hidden');
+            spawnConfettiBurst();
+        }
+
+        function closeRedPacketModal(event) {
+            const modal = document.getElementById('redpacket-modal');
+            modal.classList.add('hidden');
+        }
+
+        function resetRedPackets() {
+            renderRedPackets();
+            launchCelebrationFireworks();
+        }
+
+        /* ==========================================================================
+           4. 制作春节贺卡模块逻辑
+           ========================================================================== */
+        function selectCardTheme(themeName, btnElement) {
+            // 更新按钮样式
+            document.querySelectorAll('.theme-option').forEach(btn => btn.classList.remove('active'));
+            btnElement.classList.add('active');
+
+            // 切换贺卡主题类
+            const cardCanvas = document.getElementById('greeting-card-canvas');
+            cardCanvas.classList.remove('theme-crimson', 'theme-imperial', 'theme-xuanpaper');
+            cardCanvas.classList.add('theme-' + themeName);
+        }
+
+        function applyPresetMessage(text) {
+            const textarea = document.getElementById('card-message');
+            textarea.value = text;
+            updateCardPreview();
+        }
+
+        function updateCardPreview() {
+            const recipientVal = document.getElementById('card-recipient').value.trim();
+            const senderVal = document.getElementById('card-sender').value.trim();
+            const messageVal = document.getElementById('card-message').value.trim();
+
+            document.getElementById('preview-recipient').textContent = recipientVal ? (recipientVal + '：') : '亲爱的朋友：';
+            document.getElementById('preview-sender').textContent = senderVal || '挚友 敬贺';
+            document.getElementById('preview-message').textContent = messageVal || '恭祝新春快乐，万事如意！';
+        }
+
+        function downloadGreetingCard() {
+            const cardElement = document.getElementById('greeting-card-canvas');
+            const downloadBtn = document.getElementById('download-card-btn');
+            const originalText = downloadBtn.innerHTML;
+
+            downloadBtn.disabled = true;
+            downloadBtn.innerHTML = '⏳ 正在生成高清贺卡...';
+
+            if (typeof html2canvas !== 'undefined') {
+                html2canvas(cardElement, {
+                    scale: 2,
+                    useCORS: true,
+                    backgroundColor: null
+                }).then(canvas => {
+                    const link = document.createElement('a');
+                    link.download = '新春祝福贺卡_恭贺新禧.png';
+                    link.href = canvas.toDataURL('image/png');
+                    link.click();
+
+                    downloadBtn.disabled = false;
+                    downloadBtn.innerHTML = originalText;
+                    spawnConfettiBurst();
+                }).catch(err => {
+                    console.error('导出失败:', err);
+                    alert('图片生成遇到问题，您可以直接使用右侧的“打印贺卡”功能保存为 PDF。');
+                    downloadBtn.disabled = false;
+                    downloadBtn.innerHTML = originalText;
+                });
+            } else {
+                window.print();
+                downloadBtn.disabled = false;
+                downloadBtn.innerHTML = originalText;
+            }
+        }
+
+        /* ==========================================================================
+           5. Canvas 背景特效：唯美梅花飘落 + 喜庆烟花 + 红包彩纸
+           ========================================================================== */
+        const canvas = document.getElementById('festival-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+
+        function resizeCanvas() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        // 飘落的梅花花瓣与金粉粒子
+        const petals = [];
+        const petalCount = 32;
+
+        class Petal {
+            constructor() {
+                this.reset(true);
+            }
+            reset(initial = false) {
+                this.x = Math.random() * width;
+                this.y = initial ? Math.random() * height : -20;
+                this.size = Math.random() * 5 + 3;
+                this.speedY = Math.random() * 1.1 + 0.4;
+                this.speedX = Math.random() * 0.8 - 0.4;
+                this.angle = Math.random() * Math.PI * 2;
+                this.spin = (Math.random() - 0.5) * 0.03;
+                this.isGold = Math.random() > 0.72;
+                this.alpha = Math.random() * 0.5 + 0.35;
+            }
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX + Math.sin(this.angle) * 0.4;
+                this.angle += this.spin;
+                if (this.y > height + 20) {
+                    this.reset(false);
+                }
+            }
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.angle);
+                ctx.globalAlpha = this.alpha;
+                if (this.isGold) {
+                    ctx.fillStyle = '#ffd700';
+                    ctx.beginPath();
+                    ctx.arc(0, 0, this.size * 0.55, 0, Math.PI * 2);
+                    ctx.fill();
+                } else {
+                    ctx.fillStyle = '#ffb7c5';
+                    ctx.beginPath();
+                    ctx.ellipse(0, 0, this.size, this.size * 0.6, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+        }
+
+        for (let i = 0; i < petalCount; i++) {
+            petals.push(new Petal());
+        }
+
+        // 烟花与彩纸粒子系统
+        const particles = [];
+
+        class SparkParticle {
+            constructor(x, y, color, isConfetti = false) {
+                this.x = x;
+                this.y = y;
+                const angle = Math.random() * Math.PI * 2;
+                const speed = isConfetti ? (Math.random() * 7 + 3) : (Math.random() * 5 + 1.5);
+                this.vx = Math.cos(angle) * speed;
+                this.vy = Math.sin(angle) * speed - (isConfetti ? 3 : 0);
+                this.gravity = isConfetti ? 0.14 : 0.06;
+                this.friction = 0.96;
+                this.alpha = 1;
+                this.decay = Math.random() * 0.015 + 0.012;
+                this.color = color;
+                this.isConfetti = isConfetti;
+                this.size = isConfetti ? (Math.random() * 6 + 4) : (Math.random() * 2.5 + 1.5);
+                this.rotation = Math.random() * Math.PI * 2;
+                this.rotationSpeed = (Math.random() - 0.5) * 0.15;
+            }
+            update() {
+                this.vx *= this.friction;
+                this.vy *= this.friction;
+                this.vy += this.gravity;
+                this.x += this.vx;
+                this.y += this.vy;
+                this.alpha -= this.decay;
+                this.rotation += this.rotationSpeed;
+            }
+            draw() {
+                if (this.alpha <= 0) return;
+                ctx.save();
+                ctx.globalAlpha = this.alpha;
+                ctx.fillStyle = this.color;
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation);
+                if (this.isConfetti) {
+                    ctx.fillRect(-this.size / 2, -this.size / 4, this.size, this.size / 2);
+                } else {
+                    ctx.beginPath();
+                    ctx.arc(0, 0, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+        }
+
+        const festiveColors = ['#ffd700', '#ff4d4f', '#ffec3d', '#ff7a45', '#fff1b8', '#ff85c0'];
+
+        function createFirework(x, y) {
+            const color1 = festiveColors[Math.floor(Math.random() * festiveColors.length)];
+            const color2 = '#ffd700';
+            for (let i = 0; i < 42; i++) {
+                particles.push(new SparkParticle(x, y, i % 2 === 0 ? color1 : color2, false));
+            }
+        }
+
+        function launchCelebrationFireworks() {
+            for (let i = 0; i < 3; i++) {
+                setTimeout(() => {
+                    const fx = width * (0.2 + Math.random() * 0.6);
+                    const fy = height * (0.15 + Math.random() * 0.35);
+                    createFirework(fx, fy);
+                }, i * 320);
+            }
+        }
+
+        function spawnConfettiBurst() {
+            const cx = width / 2;
+            const cy = height / 2;
+            for (let i = 0; i < 65; i++) {
+                const color = festiveColors[Math.floor(Math.random() * festiveColors.length)];
+                particles.push(new SparkParticle(cx, cy, color, true));
+            }
+        }
+
+        function animateCanvas() {
+            ctx.clearRect(0, 0, width, height);
+
+            // 绘制飘落花瓣
+            for (let i = 0; i < petals.length; i++) {
+                petals[i].update();
+                petals[i].draw();
+            }
+
+            // 绘制烟花与彩纸
+            for (let i = particles.length - 1; i >= 0; i--) {
+                particles[i].update();
+                particles[i].draw();
+                if (particles[i].alpha <= 0) {
+                    particles.splice(i, 1);
+                }
+            }
+
+            requestAnimationFrame(animateCanvas);
+        }
+
+        // 页面初始化
+        window.addEventListener('DOMContentLoaded', () => {
+            renderRedPackets();
+            animateCanvas();
+            // 进场自动绽放一组欢迎烟花
+            setTimeout(launchCelebrationFireworks, 500);
+        });
+    </script>
+
+</body>
+</html>
